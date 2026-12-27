@@ -2,9 +2,11 @@
   "name": "deep-signal",
   "private": true,
   "version": "1.0.0",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test \"tests/*.test.cjs\""
   }
 }
-
