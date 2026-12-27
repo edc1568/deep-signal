@@ -71,7 +71,7 @@ function draw(){
    ctx.fillStyle=c?'#ff9857':'#28e0c5';ctx.shadowColor='#041c2d';ctx.shadowBlur=4;ctx.fill();ctx.shadowBlur=0;
    ctx.strokeStyle=c?'#ffedcc':'#ddfffa';ctx.lineWidth=compact?1.4:1.8;ctx.stroke();ctx.restore()
  }
- if(k)curve();if(k===3)structure();
+ if(k)curve();
 }
 function nearest(e){
  let box=map.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top,d=19,p=null;
@@ -89,15 +89,6 @@ function curve(){
  ctx.lineTo(x,h);ctx.lineTo(5,h);ctx.fillStyle='#0089731a';ctx.fill();
  ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fillStyle='#008973';ctx.fill()
 }
-function structure(){
- let [ctx,w,h]=fit($('layers')),pos=[2,8,6,1].map((n,l)=>Array.from({length:n},(_,i)=>[10+(w-20)*l/3,(i+.5)*h/n]));
- net.layers.forEach((layer,l)=>layer.forEach((row,i)=>pos[l].forEach(([x,y],j)=>{
-   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...pos[l+1][i]);ctx.strokeStyle=row[j]>0?'#008978':'#d87527';
-   ctx.globalAlpha=Math.min(.72,.08+Math.abs(row[j])*.32);ctx.stroke();
- })));
- ctx.globalAlpha=1;
- pos.forEach((group,l)=>group.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,l===0||l===3?4:3.3,0,Math.PI*2);ctx.fillStyle=['#173f4b','#028579','#028579','#ce6926'][l];ctx.fill()}))
-}
 function oceanArt(){
  let rand=rng(913),dust='',kelp='',lines='';
  for(let i=0;i<120;i++)dust+='<circle cx="'+720*rand()+'" cy="'+460*rand()+'" r="'+(rand()*1.6+.2)+'" opacity="'+(rand()*.48+.12)+'"/>';
@@ -108,6 +99,10 @@ function oceanArt(){
  for(let i=0;i<11;i++) lines+='<path transform="translate('+(i*8)+' '+(i*8)+')" d="M-140 180 Q-15 100 18 194 T126 327 T291 447 T507 551 M400 -110 Q422 42 534 33 T640 107 T790 179"/>';
  $('dust').innerHTML=dust;$('kelp').innerHTML=kelp;$('contour').innerHTML=lines
 }
-oceanArt();enter(missions.findIndex((_,i)=>!done.has(i))<0?0:missions.findIndex((_,i)=>!done.has(i)));
-new ResizeObserver(()=>draw()).observe(map);
-window.addEventListener('resize',draw);
+oceanArt();
+const requested=Number(location.hash.slice(1));
+const firstOpen=missions.findIndex((_,i)=>!done.has(i));
+enter(Number.isInteger(requested)&&requested>=1&&requested<=missions.length?requested-1:Math.max(0,firstOpen));
+function resizeMap(){if(!labs[k])draw()}
+new ResizeObserver(resizeMap).observe(map);
+window.addEventListener('resize',resizeMap);
