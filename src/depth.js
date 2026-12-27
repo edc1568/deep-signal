@@ -1,7 +1,7 @@
 // A deterministic, full-batch MLP for mission 04. The output head is
 // initialized separately so all nonzero depths start with the same head.
 class DepthNet extends Net {
-  constructor(depth, activation='tanh', residual=false, seed=37) {
+  constructor(depth, activation='tanh', residual=false, seed=2) {
     super([2,...Array(depth).fill(8),1],seed);
     this.depth=depth;
     this.activation=activation;
@@ -61,4 +61,9 @@ class DepthNet extends Net {
       this.norms[l]=Math.sqrt(sum/n);
     });
   }
+}
+function deployment(record,phase){
+  const cap=phase===0?120:550;
+  const acc=phase===0?record.final:record.early;
+  return {cap,acc,allowed:record.params<=cap&&acc>=95};
 }
