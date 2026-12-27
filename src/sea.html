@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>深海信号站 · 深度学习五关实验</title>
+<title>深海信号站 · 深度学习八关实验</title>
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f6f6ee;--ink:#122f3a;--muted:#576e74;--line:#d8e0db;--sea:#007d74;--mint:#38dfc8;--gold:#ffbf48;--coral:#ffa062}
@@ -152,6 +152,7 @@ dialog .primary{width:100%;margin-top:14px}
  .window{height:clamp(280px,37svh,340px)}.panel h2{font-size:16px}
  .primary,.secondary{min-height:44px;padding:8px}.panel .plain{padding:4px}
 }
+/*LAB_CSS*/
 </style>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -171,9 +172,9 @@ dialog .primary{width:100%;margin-top:14px}
 <div class="wrap">
 <section class="intro">
 <div><div id="tag" class="tag"></div><h1 id="title"></h1><p id="mission"></p></div>
-<div class="route"><div>已通过 <b id="count">0 / 5</b> 关</div><div id="bars"></div></div>
+<div class="route"><div>已通过 <b id="count">0 / 8</b> 关</div><div id="bars"></div></div>
 </section>
-<main>
+<main id="classic">
 <section class="sea" aria-label="声呐分类图">
 <div class="window">
 <svg class="art" viewBox="0 0 720 470" preserveAspectRatio="none" aria-hidden="true">
@@ -230,6 +231,14 @@ dialog .primary{width:100%;margin-top:14px}
 <div id="actions"></div>
 </section>
 </main>
+<section id="lab-area" hidden>
+<div id="lab-host"></div>
+<div id="lab-actions">
+<strong id="lab-ready" role="status"></strong>
+<button class="secondary" id="lab-reset">重置本关</button>
+<button class="primary" id="lab-next" hidden>完成任务 →</button>
+</div>
+</section>
 <div class="foot"><span id="tip"></span><button class="plain" id="help" data-icon="bulb">需要提示</button></div>
 </div>
 <dialog id="pop" aria-labelledby="popTitle"></dialog>

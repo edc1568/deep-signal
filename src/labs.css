@@ -1,0 +1,75 @@
+/* Shared navigation and research deck */
+.steps{gap:3px}
+.steps button{font-size:13px;padding:7px 8px;gap:5px}
+.steps b{width:22px;height:22px}
+#bars i{width:20px}
+#lab-actions{display:flex;align-items:center;gap:12px;margin-top:16px;justify-content:flex-end}
+#lab-actions .primary{flex:none;min-width:190px}
+#lab-actions strong{color:var(--sea);margin-right:auto}
+#lab-actions .secondary{min-height:44px}
+.depthLab{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(360px,1fr);gap:18px}
+.ds-sea{background:linear-gradient(155deg,#114858,#092536 76%);color:white;overflow:hidden;border-radius:22px;display:flex;flex-direction:column;padding:18px 21px;gap:12px}
+.ds-head{font-size:15px;font-weight:bold}
+.ds-head .live{display:inline-block}
+.ds-head .mono,.ds-foot,#ds-explain{font-size:13px;color:#c6e5e3}
+.ds-canvas{position:relative;flex:1;min-height:265px}#ds-map{position:absolute;inset:0;display:block;border-radius:13px;box-shadow:0 0 0 1px #8ae6d33a;width:100%;height:100%}
+.ds-net{border-top:1px solid #a1e5de40;padding-top:10px;font-size:14px}
+.ds-net button{font-size:13px;color:var(--mint)}
+.ds-net button:disabled{visibility:hidden}
+#ds-chain{display:flex;align-items:flex-end;min-height:61px;gap:3px;margin:5px 0}
+#ds-chain button{min-width:0;flex:1;color:#abd2d1;background:#96dbd509;border-radius:5px;padding:4px 0}
+#ds-chain button:hover{background:#7ed2cb22}
+#ds-chain i{display:block;width:min(60%,52px);border-radius:4px 4px 0 0;background:#30d7c1;margin:0 auto 2px}
+#ds-chain button.active{background:#ffd67417;color:#ffcb5d}
+#ds-chain button.active i{background:#ffcb5d}
+.ds-panel{gap:13px;padding:20px 22px}
+.ds-panel .num{font-size:36px;color:var(--sea)}
+#ds-job{border-bottom:1px solid var(--line);padding-bottom:11px}
+#ds-job b{font-size:17px}
+#ds-job div,.ds-note{color:var(--muted);font-size:14px;margin-top:5px}
+#ds-size{font-size:22px}
+#ds-size.over{color:#b74e19}
+#ds-coach{margin-top:auto;font-size:14px}
+.ds-panel .choose button{font-size:15px}
+.ds-panel .choose button:disabled{opacity:.45}
+.ds-log{grid-column:1/-1;background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:18px 24px}
+.ds-log .row{flex-wrap:wrap;gap:6px}
+#ds-records{margin:10px 0}
+.ds-grid{display:grid;grid-template-columns:2.5fr repeat(4,1fr);gap:4px;text-align:center;align-items:center;padding:7px 0;border-top:1px solid #dae6e3;font-size:14px}
+.ds-grid>:first-child{text-align:left}
+.ds-cols{font-size:13px;color:var(--muted)}
+.ds-grid button{border-radius:8px;padding:6px;color:#fff;background:var(--sea)}
+.ds-note{font-size:13px}
+#pop a{color:#06756e}
+@media(max-width:1160px){
+  .steps button{font-size:12px;padding:6px 5px;gap:4px}.brand{font-size:17px}.brand svg{width:36px}
+  .steps b{width:19px;height:19px;font-size:11px}
+}
+@media(max-width:1030px){
+  nav{flex-wrap:wrap;padding:8px 0;gap:7px}
+  .steps{order:3;width:100%;justify-content:space-between}
+  .steps button{flex:1}
+  .ds-panel{padding:16px;gap:10px}
+}
+@media(max-width:900px){
+  .depthLab{grid-template-columns:1fr}.ds-panel{gap:12px}.ds-canvas{height:clamp(230px,33vh,330px);min-height:230px;flex:none}
+  .ds-sea{padding:16px;gap:10px}
+}
+@media(max-width:680px){
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+  .steps button{flex-direction:row;justify-content:flex-start;gap:4px;font-size:12px;padding:6px 3px 6px 5px;border-radius:12px}
+  #lab-actions{flex-wrap:wrap;gap:8px}
+  #lab-actions strong{flex-basis:100%}#lab-actions button{flex:1!important;padding:7px 9px;min-width:0!important;font-size:14px}
+  .ds-foot,#ds-explain{font-size:12px}.ds-log{padding:13px}
+  .ds-foot .flex{gap:8px}
+  .ds-grid{font-size:12px;grid-template-columns:2fr repeat(4,1fr)}
+  .ds-sea{padding:14px;gap:8px}#ds-chain{gap:1px}
+  #ds-chain button{font-size:11px}.ds-panel{gap:10px}
+  .ds-panel .choose button{padding:7px 3px}
+}
+@media(max-width:370px){.steps button{font-size:11px;gap:2px}.steps b{width:17px;height:17px}.ds-grid button{padding:6px 1px}}
+#ds-architecture{font-size:12px;font-weight:400;margin-left:8px;color:#addbdc}
+#ds-chain.ds-residual button{position:relative}
+#ds-chain.ds-residual button:not(:first-child):not(:last-child)::before{content:"";position:absolute;right:50%;bottom:100%;width:calc(100% + 3px);height:6px;border:1px solid #ffc253;border-bottom:0;border-radius:8px 8px 0 0}
+#ds-chain.ds-residual{margin-top:14px}
+@media(max-width:400px){#ds-architecture{font-size:11px;margin-left:1px}}
